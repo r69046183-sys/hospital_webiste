@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arogya Care Hospital — Departments, Doctors &amp; Consultations</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-mark">+</span>
+        <span>Arogya Care Hospital</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#departments">Departments</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#consultations">Consultations</a>
+        <button type="button" class="btn btn-primary" id="openBookingBtn">Book Appointment</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">24/7 Emergency &amp; Outpatient Care</p>
+          <h1>Find the right specialist and book your consultation in minutes.</h1>
+          <p class="hero-copy">
+            Browse hospital departments, compare doctor experience and consultation fees,
+            and request an in-person or video visit without phone queues.
+          </p>
+          <div class="hero-actions">
+            <a href="#doctors" class="btn btn-primary">Browse Doctors</a>
+            <a href="#consultations" class="btn btn-outline">Consultation Details</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h2>Quick Hospital Info</h2>
+          <ul class="info-list">
+            <li><span>OPD Hours</span><strong>Mon – Sat, 8:00 AM – 8:00 PM</strong></li>
+            <li><span>Emergency</span><strong>Open 24 Hours</strong></li>
+            <li><span>Helpline</span><strong>+91 80 4000 1234</strong></li>
+            <li><span>Location</span><strong>Indiranagar, Bengaluru</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="departments" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Departments</h2>
+          <p>Select a department to filter the doctor list below.</p>
+        </div>
+        <div id="departmentGrid" class="card-grid dept-grid"></div>
+      </div>
+    </section>
+
+    <section id="doctors" class="section section-alt">
+      <div class="container">
+        <div class="section-head doctors-head">
+          <div>
+            <h2>Doctors</h2>
+            <p id="doctorCount">Showing all specialists</p>
+          </div>
+          <div class="filter-controls">
+            <label for="departmentFilter" class="sr-only">Filter by department</label>
+            <select id="departmentFilter">
+              <option value="All">All Departments</option>
+            </select>
+            <label for="doctorSearch" class="sr-only">Search doctor or specialty</label>
+            <input type="search" id="doctorSearch" placeholder="Search name or specialty..." />
+          </div>
+        </div>
+        <div id="doctorGrid" class="card-grid doctor-grid"></div>
+      </div>
+    </section>
+
+    <section id="consultations" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Consultation Details</h2>
+          <p>Standard outpatient fees, visit length, and follow-up rules across departments.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="consult-table">
+            <thead>
+              <tr>
+                <th>Visit Type</th>
+                <th>Duration</th>
+                <th>Fee Range</th>
+                <th>What Is Included</th>
+              </tr>
+            </thead>
+            <tbody id="consultationTableBody"></tbody>
+          </table>
+        </div>
+        <p class="note">
+          Sample data is shown for demonstration. Replace names, fees, and phone numbers in
+          <code>script.js</code> and <code>index.html</code> with your hospital details before publishing.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>&copy; 2026 Arogya Care Hospital. All rights reserved.</p>
+      <p>Emergency Desk: +91 80 4000 1234</p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="bookingModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">Book a Consultation</h2>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="bookingForm" class="booking-form">
+        <label>
+          Doctor
+          <select id="bookingDoctor" required></select>
+        </label>
+        <label>
+          Consultation Mode
+          <select id="bookingMode" required>
+            <option value="In-Person OPD">In-Person OPD</option>
+            <option value="Video Consultation">Video Consultation</option>
+          </select>
+        </label>
+        <div class="form-row">
+          <label>
+            Preferred Date
+            <input type="date" id="bookingDate" required />
+          </label>
+          <label>
+            Time Slot
+            <select id="bookingSlot" required></select>
+          </label>
+        </div>
+        <label>
+          Patient Full Name
+          <input type="text" id="patientName" placeholder="e.g., Rohan Kulkarni" required />
+        </label>
+        <label>
+          Phone Number
+          <input type="tel" id="patientPhone" placeholder="+91 98765 43210" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Confirm Appointment</button>
+      </form>
+      <div id="bookingConfirmation" class="confirmation" hidden></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
